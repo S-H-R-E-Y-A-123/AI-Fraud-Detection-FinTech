@@ -2,11 +2,11 @@
 
 ### Application: AI Banking Risk Analyzer
 
-An AI-powered FinTech application for detecting unusual banking transaction behavior using **unsupervised machine learning**.
+An AI-powered FinTech application that analyzes banking transactions for unusual behavioral patterns using **unsupervised machine learning**.
 
-The system analyzes a transaction, generates an anomaly score, assigns a risk level, provides contextual risk factors, and recommends a banking action.
+The system analyzes a transaction, generates an anomaly score, assigns a risk level, identifies contextual risk factors, and recommends an appropriate banking action.
 
-> **Important:** This is an academic simulation. An anomaly indicates unusual behavior and does not confirm fraud.
+> **Important:** This is an academic simulation. An anomaly indicates unusual transaction behavior and does not confirm fraud.
 
 ---
 
@@ -16,7 +16,7 @@ The application follows:
 
 **Transaction Input → Feature Engineering → AI Anomaly Detection → Risk Assessment → Explanation → Banking Action**
 
-### Main Features
+### Key Features
 
 - AI-based transaction anomaly detection
 - LOW / MEDIUM / HIGH risk assessment
@@ -29,9 +29,9 @@ The application follows:
 - Docker containerization
 - Saved trained ML model for reproducible inference
 
-### Banking Recommendations
+### Risk Assessment
 
-| Risk | Interpretation | Recommended Action |
+| Risk Level | Interpretation | Recommended Action |
 |---|---|---|
 | LOW | Normal transaction pattern | Approve transaction |
 | MEDIUM | Moderately unusual behavior | Require additional verification |
@@ -43,21 +43,20 @@ The application follows:
 
 The project uses **Isolation Forest** for unsupervised anomaly detection because the dataset does not contain an explicit fraud label.
 
-### Model
+### Model Configuration
 
 - Algorithm: Isolation Forest
 - Estimators: 200
 - Contamination: 5%
 - Random state: 42
-- Model artifact: `models/fraud_model.joblib`
+- Saved model: `models/fraud_model.joblib`
 
-The application loads the saved model for predictions instead of retraining the model every time the application starts.
+The application loads the saved model for predictions instead of retraining every time it starts.
 
-### Features
+### Features Used
 
-The model uses:
+**Numerical features:**
 
-**Numerical features**
 - Transaction amount
 - Account balance
 - Customer age
@@ -69,7 +68,8 @@ The model uses:
 - Device account count
 - Location account count
 
-**Categorical features**
+**Categorical features:**
+
 - Transaction type
 - Channel
 - Customer occupation
@@ -91,9 +91,9 @@ The project uses a simulated banking transaction dataset containing:
 - **100 merchants**
 - **3 transaction channels**
 - **2 transaction types**
-- Transaction dates ranging from **January 2023 to January 2024**
+- Transaction dates from **January 2023 to January 2024**
 
-The original dataset contains transaction, customer, account, device, location, channel, and login-related information.
+The dataset contains transaction, customer, account, device, location, channel, and login-related information.
 
 There is **no explicit fraud label**, so the project performs anomaly detection rather than supervised fraud classification.
 
@@ -103,7 +103,9 @@ The `PreviousTransactionDate` field was excluded because its values were inconsi
 
 ## Explainable Risk Assessment
 
-Alongside the ML anomaly result, the application provides contextual risk indicators such as:
+The application provides contextual risk indicators alongside the ML anomaly result.
+
+Examples include:
 
 - Unusually high transaction amount
 - Multiple login attempts
@@ -112,7 +114,7 @@ Alongside the ML anomaly result, the application provides contextual risk indica
 - Unfamiliar location
 - Unusually frequent account activity
 
-These factors provide understandable context but are **not direct proof of fraud**.
+These factors provide understandable context but are **not proof of fraud**.
 
 ---
 
@@ -133,7 +135,180 @@ These factors provide understandable context but are **not direct proof of fraud
 
 # Running the Project
 
-All commands below should be executed from the project root:
+All commands should be executed from the project root:
 
 ```text
 AI-Fraud-Detection-FinTech
+```
+
+## 1. Run the Streamlit Application
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the application:
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the application in a browser:
+
+```text
+http://localhost:8501
+```
+
+The application provides:
+
+- **Transaction Analyzer** for individual transaction analysis
+- **Analytics Dashboard** for transaction and anomaly analysis
+
+---
+
+## 2. Run the Examples
+
+The `examples/` directory contains a command-line demonstration using the included dataset and saved ML model.
+
+Run:
+
+```bash
+python -m examples.example_usage
+```
+
+The examples demonstrate:
+
+- A typical transaction
+- Suspicious transactions
+- Anomaly scores
+- Risk levels
+- Explainable risk factors
+- Recommended banking actions
+
+---
+
+## 3. Run Automated Tests
+
+Run the complete test suite with:
+
+```bash
+python -m pytest
+```
+
+Expected result:
+
+```text
+3 passed
+```
+
+The tests validate model output, anomaly detection, transaction prediction, risk assessment, recommendations, and risk factors.
+
+---
+
+## 4. Train or Regenerate the Model
+
+A trained model is already included at:
+
+```text
+models/fraud_model.joblib
+```
+
+To retrain the model using the included dataset:
+
+```bash
+python -m src.model
+```
+
+This creates or updates:
+
+```text
+models/fraud_model.joblib
+```
+
+The Streamlit application uses the saved model and does not retrain when it starts.
+
+---
+
+## 5. Run with Docker
+
+Make sure **Docker Desktop is running**.
+
+Build the Docker image:
+
+```bash
+docker build -t ai-banking-risk .
+```
+
+Run the container:
+
+```bash
+docker run -p 8501:8501 ai-banking-risk
+```
+
+Open the application:
+
+```text
+http://localhost:8501
+```
+
+The Docker container provides the same Streamlit transaction analyzer and analytics dashboard in a reproducible environment.
+
+To stop the container running in the terminal:
+
+```text
+Ctrl + C
+```
+
+---
+
+## Quick Command Reference
+
+### Python
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+### Examples
+
+```bash
+python -m examples.example_usage
+```
+
+### Tests
+
+```bash
+python -m pytest
+```
+
+### Model Training
+
+```bash
+python -m src.model
+```
+
+### Docker
+
+```bash
+docker build -t ai-banking-risk .
+docker run -p 8501:8501 ai-banking-risk
+```
+
+The project does not require an external database, API key, or external service to run.
