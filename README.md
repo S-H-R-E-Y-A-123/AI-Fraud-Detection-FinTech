@@ -7,6 +7,7 @@ An AI-powered FinTech application that analyzes banking transactions for unusual
 The system analyzes a transaction, generates an anomaly score, assigns a risk level, identifies contextual risk factors, and recommends an appropriate banking action.
 
 > **Important:** This is an academic simulation. An anomaly indicates unusual transaction behavior and does not confirm fraud.
+> https://ai-banking-risk-analyzer.streamlit.app/
 
 ---
 
