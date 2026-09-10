@@ -8,8 +8,7 @@ The system analyzes a transaction, generates an anomaly score, assigns a risk le
 
 > **Important:** This is an academic simulation. An anomaly indicates unusual transaction behavior and does not confirm fraud.
 
-## Live Demo
-[Open AI Banking Risk Analyzer](https://ai-banking-risk-analyzer.streamlit.app)
+### Live Demo: [AI Banking Risk Analyzer](https://ai-banking-risk-analyzer.streamlit.app)
 ---
 
 ## Project Overview
